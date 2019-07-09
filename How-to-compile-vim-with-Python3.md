@@ -1,9 +1,11 @@
 ```bash
-#!/bin/bash 
+#!/bin/bash
+
 
 # If using pyenv, you need to temporarily select system python version
-# Comment the following line if you don't use pyenv
-pyenv shell system
+if ! [ -z "$(command -v pyenv)" ]; then
+  export PYENV_VERSION=system
+fi
 
 # Install dependencies
 sudo apt-get install -y liblua5.1-dev luajit libluajit-5.1 python-dev ruby-dev libperl-dev libncurses5-dev libatk1.0-dev libx11-dev libxpm-dev libxt-dev
@@ -16,9 +18,13 @@ cd ~/vimproeject
 cd src
 make distclean
 cd ..
+make distclean
+
+# Install vim on specific path. This should be in your $PATH variable
+export PREFIX=$HOME/opt/vim
 
 ./configure \
---prefix=$HOME/opt/vim \    # (specify path to install vim)
+--prefix=$PREFIX \
 --enable-multibyte \
 --enable-perlinterp=dynamic \
 --enable-rubyinterp=dynamic \
@@ -40,4 +46,5 @@ cd ..
 --enable-fail-if-missing
 
 make -j 9 && make install
+
 ```
