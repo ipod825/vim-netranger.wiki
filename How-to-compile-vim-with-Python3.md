@@ -13,8 +13,8 @@ sudo apt-get install -y liblua5.1-dev luajit libluajit-5.1 python-dev ruby-dev l
 # (optional) clean old version, you don't need to do this if you install vim in specific path using --prefix flag
 # sudo rm -rf /usr/local/share/vim /usr/bin/vim
 
-git clone --depth 1 https://github.com/vim/vim ~/vimproeject
-cd ~/vimproeject
+git clone --depth 1 https://github.com/vim/vim /tmp/vimproeject
+cd /tmp/vimproeject
 cd src
 make distclean
 cd ..
@@ -29,8 +29,6 @@ export PREFIX=$HOME/opt/vim
 --enable-perlinterp=dynamic \
 --enable-rubyinterp=dynamic \
 --with-ruby-command=/usr/bin/ruby \
---enable-pythoninterp=dynamic \
---with-python-config-dir=/usr/lib/python2.7/config-x86_64-linux-gnu \
 --enable-python3interp \
 --with-python3-config-dir=/usr/lib/python3.6/config-3.6m-x86_64-linux-gnu \
 --enable-luainterp \
